@@ -1,6 +1,5 @@
 import os
 import json
-from collections import Counter
 
 from google.oauth2.service_account import Credentials
 from googleapiclient.discovery import build
@@ -17,15 +16,8 @@ credentials = Credentials.from_service_account_info(
 
 drive = build("drive", "v3", credentials=credentials)
 
-file_types = Counter()
-mime_types = Counter()
-folder_count = 0
-file_count = 0
 
-
-def inspect_folder(folder_id):
-    global folder_count, file_count
-
+def inspect_folder(folder_id, path=""):
     page_token = None
 
     while True:
@@ -36,36 +28,27 @@ def inspect_folder(folder_id):
             pageToken=page_token
         ).execute()
 
-        for item in response.get("files", []):
+        items = sorted(
+            response.get("files", []),
+            key=lambda item: item["name"].lower()
+        )
+
+        for item in items:
+            name = item["name"]
             mime = item["mimeType"]
-            mime_types[mime] += 1
+            current_path = f"{path}/{name}" if path else name
 
             if mime == "application/vnd.google-apps.folder":
-                folder_count += 1
-                inspect_folder(item["id"])
+                print(f"[ПАПКА] {current_path}/")
+                inspect_folder(item["id"], current_path)
             else:
-                file_count += 1
-                name = item["name"]
-                extension = (
-                    os.path.splitext(name)[1].lower() or "[без расширения]"
-                )
-                file_types[extension] += 1
+                print(f"[ФАЙЛ]  {current_path} ({mime})")
 
         page_token = response.get("nextPageToken")
         if not page_token:
             break
 
 
+print("Структура Google Drive:")
 inspect_folder(FOLDER_ID)
-
-print("Проверка Google Drive завершена.")
-print(f"Папок внутри: {folder_count}")
-print(f"Файлов внутри: {file_count}")
-
-print("\nТипы файлов:")
-for extension, count in file_types.most_common():
-    print(f"{extension}: {count}")
-
-print("\nТипы Google Drive:")
-for mime, count in mime_types.most_common():
-    print(f"{mime}: {count}")
+print("\nПроверка завершена.")
