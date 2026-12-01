@@ -1,14 +1,14 @@
 # yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
 configuration:
-  pageTitle: Quartz 5
-  pageTitleSuffix: ""
+  pageTitle: Википедия Дейлина
+  pageTitleSuffix: " - Энциклопедия мира"
   enableSPA: true
   enablePopovers: true
   prefetch: viewport
   analytics:
     provider: plausible
-  locale: en-US
-  baseUrl: quartz.jzhao.xyz
+  locale: ru-RU
+  baseUrl: localhost:8080
   ignorePatterns:
     - private
     - templates
@@ -22,25 +22,25 @@ configuration:
       code: IBM Plex Mono
     colors:
       lightMode:
-        light: "#faf8f8"
-        lightgray: "#e5e5e5"
-        gray: "#727272"
-        darkgray: "#4e4e4e"
-        dark: "#2b2b2b"
-        secondary: "#284b63"
-        tertiary: "#587971"
-        highlight: rgba(143, 159, 169, 0.15)
-        textHighlight: "#fff23688"
+        light: "#f4f0e6"
+        lightgray: "#e4ddcc"
+        gray: "#857d6d"
+        darkgray: "#4d493e"
+        dark: "#29291f"
+        secondary: "#355c45"
+        tertiary: "#9a7436"
+        highlight: rgba(154, 116, 54, 0.15)
+        textHighlight: "#d9b95c88"
       darkMode:
-        light: "#161618"
-        lightgray: "#393639"
-        gray: "#7f7f7f"
-        darkgray: "#d4d4d4"
-        dark: "#ebebec"
-        secondary: "#7b97aa"
-        tertiary: "#84a59d"
-        highlight: rgba(143, 159, 169, 0.15)
-        textHighlight: "#b3aa0288"
+        light: "#1c241f"
+        lightgray: "#303b33"
+        gray: "#899184"
+        darkgray: "#d5d2c4"
+        dark: "#eee8d8"
+        secondary: "#a5c4a0"
+        tertiary: "#d2ad62"
+        highlight: rgba(165, 196, 160, 0.15)
+        textHighlight: "#d9b95c88"
   links:
     markdownLinkResolution: shortest
   contentIndex:
