@@ -164,18 +164,47 @@ def main():
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_text(content, encoding="utf-8")
 
-    # Копируем изображения.
+    
+    # Находим изображения, используемые публичными заметками.
+    referenced_images = set()
+
+    for _, content in public_notes:
+        # Obsidian: ![[image.png]]
+        wikilinks = re.findall(
+            r"!\[\[([^\]]+)\]\]",
+            content
+        )
+
+        # Markdown: ![описание](images/image.png)
+        markdown_images = re.findall(
+            r"!\[[^\]]*\]\(([^)]+)\)",
+            content
+        )
+
+        for reference in wikilinks + markdown_images:
+            reference = reference.split("|")[0].split("#")[0].strip()
+            reference = reference.replace("\\", "/")
+
+            if reference:
+                referenced_images.add(reference)
+                referenced_images.add(Path(reference).name)
+
+    # Копируем только найденные изображения.
+    copied_images = 0
+
     for item in files:
         if item["mime"] not in IMAGE_TYPES:
+            continue
+
+        if (
+            item["path"] not in referenced_images
+            and item["name"] not in referenced_images
+        ):
             continue
 
         destination = OUTPUT_DIR / item["path"]
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes(download_file(item["id"]))
+        copied_images += 1
 
-    print("\nСинхронизация завершена.")
-    print("Результат находится в:", OUTPUT_DIR)
-
-
-if __name__ == "__main__":
-    main()
+    print(f"Изображений найдено и скопировано: {copied_images}")
