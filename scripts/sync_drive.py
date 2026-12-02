@@ -208,3 +208,5 @@ def main():
         copied_images += 1
 
     print(f"Изображений найдено и скопировано: {copied_images}")
+if __name__ == "__main__":
+    main()
