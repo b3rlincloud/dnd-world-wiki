@@ -8,7 +8,7 @@ configuration:
   analytics:
     provider: plausible
   locale: ru-RU
-  baseUrl: localhost:8080
+  baseUrl: b3rlincloud.github.io/dnd-world-wiki
   ignorePatterns:
     - private
     - templates
