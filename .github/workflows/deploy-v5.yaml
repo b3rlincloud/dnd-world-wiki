@@ -6,6 +6,8 @@ on:
     branches:
       - v5
   workflow_dispatch:
+  schedule:
+    - cron: "*/15 * * * *"
 
 permissions:
   contents: read
