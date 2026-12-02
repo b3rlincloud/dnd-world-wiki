@@ -28,3 +28,10 @@ jobs:
           GDRIVE_FOLDER_ID: ${{ vars.GDRIVE_FOLDER_ID }}
           GDRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
         run: python scripts/sync_drive.py
+
+      - name: Upload test result
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-synced-content
+          path: content/world/
+          if-no-files-found: error
